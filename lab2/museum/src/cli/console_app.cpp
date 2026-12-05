@@ -1,8 +1,11 @@
 #include "museum/cli/console_app.hpp"
 
+#include <map>
+#include <memory>
 #include <sstream>
 #include <utility>
 
+#include "museum/artifact.hpp"
 #include "museum/condition_report.hpp"
 #include "museum/curator.hpp"
 #include "museum/donation.hpp"
@@ -15,7 +18,10 @@
 #include "museum/restoration_material.hpp"
 #include "museum/restoration_task.hpp"
 #include "museum/restorer.hpp"
+#include "museum/sculpture.hpp"
+#include "museum/textile.hpp"
 #include "museum/visitor_feedback.hpp"
+#include "museum/weapon.hpp"
 
 namespace museum {
 
@@ -77,6 +83,17 @@ int ParseInt(const std::string& text) {
     return value;
 }
 
+/// Parses a yes/no command argument.
+bool ParseBool(const std::string& text) {
+    if (text == "yes" || text == "true" || text == "1") {
+        return true;
+    }
+    if (text == "no" || text == "false" || text == "0") {
+        return false;
+    }
+    throw MuseumException("invalid boolean: " + text);
+}
+
 /// Joins tokens starting at the given index with single spaces.
 std::string JoinFrom(const std::vector<std::string>& tokens, std::size_t first) {
     std::string result;
@@ -96,6 +113,115 @@ Visitor& RequireVisitor(std::map<std::string, Visitor>& visitors, const std::str
         throw MuseumException("unknown visitor: " + id);
     }
     return match->second;
+}
+
+/// Ensures a command has at least the required number of tokens.
+void RequireArguments(const std::vector<std::string>& tokens, std::size_t count,
+                      const std::string& usage) {
+    if (tokens.size() < count) {
+        throw MuseumException("usage: " + usage);
+    }
+}
+
+/// Creates a generic artifact from command tokens.
+std::shared_ptr<Exhibit> CreateArtifact(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 10,
+                     "add-exhibit artifact <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <material>");
+    return std::make_shared<Artifact>(tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]),
+                                      ParseDouble(tokens[6]), tokens[9], ParseDouble(tokens[7]),
+                                      tokens[8]);
+}
+
+/// Creates a painting from command tokens.
+std::shared_ptr<Exhibit> CreatePainting(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 13,
+                     "add-exhibit painting <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <artist> <technique> <widthCm> <heightCm>");
+    return std::make_shared<Painting>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], tokens[9], tokens[10], ParseDouble(tokens[11]),
+        ParseDouble(tokens[12]));
+}
+
+/// Creates a fossil from command tokens.
+std::shared_ptr<Exhibit> CreateFossil(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 12,
+                     "add-exhibit fossil <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <species> <era> <ageThousandYears>");
+    return std::make_shared<Fossil>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], tokens[9], tokens[10], ParseDouble(tokens[11]));
+}
+
+/// Creates a manuscript from command tokens.
+std::shared_ptr<Exhibit> CreateManuscript(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 12,
+                     "add-exhibit manuscript <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <pageCount> <language> <publicationYear>");
+    return std::make_shared<Manuscript>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], ParseInt(tokens[9]), tokens[10], ParseInt(tokens[11]));
+}
+
+/// Creates a jewelry item from command tokens.
+std::shared_ptr<Exhibit> CreateJewelry(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 12,
+                     "add-exhibit jewelry <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <gemstone> <carat> <authenticated>");
+    return std::make_shared<Jewelry>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], tokens[9], ParseDouble(tokens[10]),
+        ParseBool(tokens[11]));
+}
+
+/// Creates a sculpture from command tokens.
+std::shared_ptr<Exhibit> CreateSculpture(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 13,
+                     "add-exhibit sculpture <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <material> <heightCm> <hasPedestal> <outdoorSuitable>");
+    return std::make_shared<Sculpture>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], tokens[9], ParseDouble(tokens[10]),
+        ParseBool(tokens[11]), ParseBool(tokens[12]));
+}
+
+/// Creates a textile from command tokens.
+std::shared_ptr<Exhibit> CreateTextile(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 12,
+                     "add-exhibit textile <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <fabric> <lengthCm> <widthCm>");
+    return std::make_shared<Textile>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], tokens[9], ParseDouble(tokens[10]),
+        ParseDouble(tokens[11]));
+}
+
+/// Creates a weapon from command tokens.
+std::shared_ptr<Exhibit> CreateWeapon(const std::vector<std::string>& tokens) {
+    RequireArguments(tokens, 12,
+                     "add-exhibit weapon <id> <title> <epoch> <condition> <value> <weight> "
+                     "<origin> <weaponType> <yearMade> <licenseRequired>");
+    return std::make_shared<Weapon>(
+        tokens[2], tokens[3], tokens[4], ParseInt(tokens[5]), ParseDouble(tokens[6]),
+        ParseDouble(tokens[7]), tokens[8], tokens[9], ParseInt(tokens[10]),
+        ParseBool(tokens[11]));
+}
+
+/// Creates an exhibit of the requested type from command tokens.
+std::shared_ptr<Exhibit> CreateExhibit(const std::vector<std::string>& tokens) {
+    using Factory = std::shared_ptr<Exhibit> (*)(const std::vector<std::string>&);
+    static const std::map<std::string, Factory> factories = {
+        {"artifact", CreateArtifact}, {"painting", CreatePainting},
+        {"fossil", CreateFossil},     {"manuscript", CreateManuscript},
+        {"jewelry", CreateJewelry},   {"sculpture", CreateSculpture},
+        {"textile", CreateTextile},   {"weapon", CreateWeapon}};
+    const auto match = factories.find(tokens[1]);
+    if (match == factories.end()) {
+        throw MuseumException("unknown exhibit type: " + tokens[1]);
+    }
+    const Factory factory = match->second;
+    return factory(tokens);
 }
 
 }  // namespace
@@ -202,6 +328,8 @@ bool ConsoleApp::HandleReportCommand(const std::vector<std::string>& tokens, std
         PrintSummary(out);
     } else if (command == "exhibits") {
         PrintExhibits(out);
+    } else if (command == "add-exhibit") {
+        HandleAddExhibit(tokens, out);
     } else if (command == "condition") {
         HandleCondition(tokens, out);
     } else if (command == "depreciate") {
@@ -247,6 +375,8 @@ void ConsoleApp::PrintHelp(std::ostream& out) const {
         << "  help                              show this help\n"
         << "  summary                           museum overview\n"
         << "  exhibits                          list collection\n"
+        << "  add-exhibit <type> <id> <title> <epoch> <condition> <value> <weight> <origin> ...\n"
+        << "      types: artifact, painting, fossil, manuscript, jewelry, sculpture, textile, weapon\n"
         << "  ticket <visitorId> <price>        sell a discounted ticket\n"
         << "  tour <visitorId>                  book the featured tour\n"
         << "  restore <exhibitId> <hours>       run a restoration task\n"
@@ -393,6 +523,20 @@ void ConsoleApp::HandleDepreciate(const std::vector<std::string>& tokens, std::o
     }
     exhibit->Depreciate(ParseDouble(tokens[2]));
     out << exhibit->Title() << " value is now " << exhibit->AppraisedValue() << '\n';
+}
+
+void ConsoleApp::HandleAddExhibit(const std::vector<std::string>& tokens, std::ostream& out) {
+    if (tokens.size() < 2) {
+        throw MuseumException(
+            "usage: add-exhibit <type> <id> <title> <epoch> <condition> <value> <weight> "
+            "<origin> [...]");
+    }
+    const std::shared_ptr<Exhibit> exhibit = CreateExhibit(tokens);
+    if (!museum_.AddExhibit(exhibit)) {
+        throw MuseumException("exhibit id already exists: " + exhibit->Id());
+    }
+    out << "added " << exhibit->Category() << " " << exhibit->Id() << ": " << exhibit->Title()
+        << ", collection value " << museum_.TotalCollectionValue() << '\n';
 }
 
 }  // namespace museum

@@ -88,7 +88,7 @@ ctest --test-dir build --output-on-failure
 
 | Класс | Поля | Методы | Ассоциации (связанные классы) |
 |---|---|---|---|
-| ConsoleApp | 9 | 23 | AlarmSystem, ClimateLog, FeedbackBoard, Museum, RestorationLab, SecuritySystem, TicketOffice, Tour, Visitor |
+| ConsoleApp | 9 | 24 | AlarmSystem, ClimateLog, FeedbackBoard, Museum, RestorationLab, SecuritySystem, TicketOffice, Tour, Visitor |
 
 ### Исключения (27)
 
