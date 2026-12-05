@@ -8,7 +8,12 @@
 #include <memory>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/orders.hpp"
+#include "logistics/order.hpp"
+#include "logistics/express_order.hpp"
+#include "logistics/bulk_order.hpp"
+#include "logistics/shipment.hpp"
+#include "logistics/delivery_slot.hpp"
+#include "logistics/order_registry.hpp"
 
 namespace logistics {
 namespace {

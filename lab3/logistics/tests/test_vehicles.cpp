@@ -8,7 +8,15 @@
 #include <memory>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/vehicles.hpp"
+#include "logistics/driving_license.hpp"
+#include "logistics/maintenance_record.hpp"
+#include "logistics/fuel_record.hpp"
+#include "logistics/vehicle.hpp"
+#include "logistics/truck.hpp"
+#include "logistics/van.hpp"
+#include "logistics/refrigerated_truck.hpp"
+#include "logistics/trailer.hpp"
+#include "logistics/vehicle_fleet.hpp"
 
 namespace logistics {
 namespace {

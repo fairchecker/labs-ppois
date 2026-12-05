@@ -6,8 +6,18 @@
 #include <gtest/gtest.h>
 
 #include "logistics/cargo.hpp"
+#include "logistics/fragile_cargo.hpp"
+#include "logistics/perishable_cargo.hpp"
+#include "logistics/hazardous_cargo.hpp"
+#include "logistics/oversized_cargo.hpp"
+#include "logistics/packaging.hpp"
+#include "logistics/cargo_manifest.hpp"
 #include "logistics/exceptions.hpp"
 #include "logistics/warehouse.hpp"
+#include "logistics/storage_zone.hpp"
+#include "logistics/rack.hpp"
+#include "logistics/inventory_record.hpp"
+#include "logistics/warehouse_operation.hpp"
 
 namespace logistics {
 namespace {

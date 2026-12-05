@@ -8,7 +8,15 @@
 #include <string>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/people.hpp"
+#include "logistics/person.hpp"
+#include "logistics/employee.hpp"
+#include "logistics/driver.hpp"
+#include "logistics/dispatcher.hpp"
+#include "logistics/logistics_manager.hpp"
+#include "logistics/warehouse_manager.hpp"
+#include "logistics/mechanic.hpp"
+#include "logistics/hr_manager.hpp"
+#include "logistics/accountant.hpp"
 
 namespace logistics {
 namespace {
