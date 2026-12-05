@@ -15,50 +15,76 @@ enable_testing()
 
 add_library(museum_lib STATIC
     src/access_card.cpp
+    src/access_denied_exception.cpp
     src/access_log.cpp
     src/address.cpp
     src/alarm_system.cpp
     src/artifact.cpp
     src/audio_guide.cpp
     src/book.cpp
+    src/booking_exception.cpp
     src/budget.cpp
+    src/budget_exceeded_exception.cpp
     src/cafe.cpp
+    src/climate_exception.cpp
     src/climate_log.cpp
     src/condition_report.cpp
     src/curator.cpp
     src/department.cpp
+    src/department_not_found_exception.cpp
     src/donation.cpp
     src/employee.cpp
     src/event.cpp
     src/exhibit.cpp
+    src/exhibit_not_found_exception.cpp
     src/exhibition.cpp
     src/expense.cpp
+    src/facility_exception.cpp
     src/feedback_board.cpp
+    src/feedback_exception.cpp
     src/fossil.cpp
     src/grant.cpp
     src/guide.cpp
     src/incident.cpp
+    src/insurance_exception.cpp
     src/insurance_policy.cpp
+    src/invalid_address_exception.cpp
+    src/invalid_budget_exception.cpp
+    src/invalid_condition_exception.cpp
+    src/invalid_department_exception.cpp
+    src/invalid_exhibit_exception.cpp
+    src/invalid_exhibition_exception.cpp
+    src/invalid_membership_exception.cpp
+    src/invalid_person_exception.cpp
+    src/invalid_rating_exception.cpp
+    src/invalid_shop_item_exception.cpp
+    src/invalid_ticket_exception.cpp
     src/invoice.cpp
     src/jewelry.cpp
     src/library.cpp
+    src/library_exception.cpp
     src/loan_agreement.cpp
+    src/loan_exception.cpp
     src/manuscript.cpp
     src/membership.cpp
     src/museum.cpp
+    src/museum_exception.cpp
     src/museum_shop.cpp
     src/painting.cpp
     src/parking_lot.cpp
     src/person.cpp
     src/publication.cpp
+    src/research_exception.cpp
     src/research_project.cpp
     src/researcher.cpp
+    src/restoration_exception.cpp
     src/restoration_lab.cpp
     src/restoration_material.cpp
     src/restoration_task.cpp
     src/restorer.cpp
     src/sculpture.cpp
     src/security_camera.cpp
+    src/security_exception.cpp
     src/security_system.cpp
     src/shop_item.cpp
     src/showcase.cpp
@@ -66,6 +92,7 @@ add_library(museum_lib STATIC
     src/textile.cpp
     src/ticket.cpp
     src/ticket_office.cpp
+    src/ticket_sold_out_exception.cpp
     src/tour.cpp
     src/tour_booking.cpp
     src/visitor.cpp
@@ -105,50 +132,76 @@ if(BUILD_TESTING)
 
     ppois_enable_coverage(test_museum museum_lib
         src/access_card.cpp
+        src/access_denied_exception.cpp
         src/access_log.cpp
         src/address.cpp
         src/alarm_system.cpp
         src/artifact.cpp
         src/audio_guide.cpp
         src/book.cpp
+        src/booking_exception.cpp
         src/budget.cpp
+        src/budget_exceeded_exception.cpp
         src/cafe.cpp
+        src/climate_exception.cpp
         src/climate_log.cpp
         src/condition_report.cpp
         src/curator.cpp
         src/department.cpp
+        src/department_not_found_exception.cpp
         src/donation.cpp
         src/employee.cpp
         src/event.cpp
         src/exhibit.cpp
+        src/exhibit_not_found_exception.cpp
         src/exhibition.cpp
         src/expense.cpp
+        src/facility_exception.cpp
         src/feedback_board.cpp
+        src/feedback_exception.cpp
         src/fossil.cpp
         src/grant.cpp
         src/guide.cpp
         src/incident.cpp
+        src/insurance_exception.cpp
         src/insurance_policy.cpp
+        src/invalid_address_exception.cpp
+        src/invalid_budget_exception.cpp
+        src/invalid_condition_exception.cpp
+        src/invalid_department_exception.cpp
+        src/invalid_exhibit_exception.cpp
+        src/invalid_exhibition_exception.cpp
+        src/invalid_membership_exception.cpp
+        src/invalid_person_exception.cpp
+        src/invalid_rating_exception.cpp
+        src/invalid_shop_item_exception.cpp
+        src/invalid_ticket_exception.cpp
         src/invoice.cpp
         src/jewelry.cpp
         src/library.cpp
+        src/library_exception.cpp
         src/loan_agreement.cpp
+        src/loan_exception.cpp
         src/manuscript.cpp
         src/membership.cpp
         src/museum.cpp
+        src/museum_exception.cpp
         src/museum_shop.cpp
         src/painting.cpp
         src/parking_lot.cpp
         src/person.cpp
         src/publication.cpp
+        src/research_exception.cpp
         src/research_project.cpp
         src/researcher.cpp
+        src/restoration_exception.cpp
         src/restoration_lab.cpp
         src/restoration_material.cpp
         src/restoration_task.cpp
         src/restorer.cpp
         src/sculpture.cpp
         src/security_camera.cpp
+        src/security_exception.cpp
         src/security_system.cpp
         src/shop_item.cpp
         src/showcase.cpp
@@ -156,6 +209,7 @@ if(BUILD_TESTING)
         src/textile.cpp
         src/ticket.cpp
         src/ticket_office.cpp
+        src/ticket_sold_out_exception.cpp
         src/tour.cpp
         src/tour_booking.cpp
         src/visitor.cpp
