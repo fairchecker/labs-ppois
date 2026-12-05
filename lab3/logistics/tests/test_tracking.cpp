@@ -9,7 +9,8 @@
 #include <vector>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/tracking.hpp"
+#include "logistics/track_point.hpp"
+#include "logistics/tracking_service.hpp"
 
 namespace logistics {
 namespace {

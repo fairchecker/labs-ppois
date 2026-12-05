@@ -9,7 +9,10 @@
 #include <vector>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/services.hpp"
+#include "logistics/route_planner.hpp"
+#include "logistics/notification.hpp"
+#include "logistics/service_quality_monitor.hpp"
+#include "logistics/incident_report.hpp"
 
 namespace logistics {
 namespace {

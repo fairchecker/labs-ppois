@@ -71,13 +71,13 @@ cmake --build build-coverage
 cmake --build build-coverage --target coverage
 ```
 
-The suite contains 129 GoogleTest cases and reaches 99.2% line coverage and
+The suite contains 129 GoogleTest cases and reaches 99.25% line coverage and
 100% function coverage across the domain and console sources.
 
 ## Architecture
 
-- `include/logistics/` — declarations grouped by subsystem.
-- `src/` — implementation grouped by subsystem.
+- `include/logistics/` — one header per class, plus shared constants and umbrella headers.
+- `src/` — one implementation file per class.
 - `src/cli/console_app.cpp` — console layer, independent of domain logic.
 - `tests/` — GoogleTest suites per subsystem.
 - `../cmake/` — shared build, test and coverage modules.
@@ -253,8 +253,9 @@ are not counted as associations.
 
 ## Exceptions
 
-The hierarchy lives in `include/logistics/exceptions.hpp`. All classes derive
-from `TransportException`, which derives from `std::runtime_error`. There are
+Each exception class lives in its own header; `include/logistics/exceptions.hpp`
+includes the whole hierarchy. All classes derive from `TransportException`,
+which derives from `std::runtime_error`. There are
 **18 concrete custom exception classes** plus the base class:
 
 | Exception | Raised when |

@@ -5,7 +5,9 @@
 
 #include <gtest/gtest.h>
 
-#include "logistics/clients.hpp"
+#include "logistics/client.hpp"
+#include "logistics/loyalty_program.hpp"
+#include "logistics/customer_feedback.hpp"
 #include "logistics/exceptions.hpp"
 
 namespace logistics {

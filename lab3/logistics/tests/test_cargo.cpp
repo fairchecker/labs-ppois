@@ -8,6 +8,12 @@
 #include <string>
 
 #include "logistics/cargo.hpp"
+#include "logistics/fragile_cargo.hpp"
+#include "logistics/perishable_cargo.hpp"
+#include "logistics/hazardous_cargo.hpp"
+#include "logistics/oversized_cargo.hpp"
+#include "logistics/packaging.hpp"
+#include "logistics/cargo_manifest.hpp"
 #include "logistics/exceptions.hpp"
 
 namespace logistics {

@@ -6,7 +6,15 @@
 #include <gtest/gtest.h>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/finance.hpp"
+#include "logistics/invoice.hpp"
+#include "logistics/payment.hpp"
+#include "logistics/tariff.hpp"
+#include "logistics/pricing_engine.hpp"
+#include "logistics/insurance_policy.hpp"
+#include "logistics/claim.hpp"
+#include "logistics/company_finance.hpp"
+#include "logistics/tax_calculator.hpp"
+#include "logistics/salary.hpp"
 
 namespace logistics {
 namespace {

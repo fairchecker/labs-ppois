@@ -7,9 +7,9 @@
 
 #include <memory>
 #include <string>
-
 #include "logistics/company.hpp"
 #include "logistics/exceptions.hpp"
+
 
 namespace logistics {
 namespace {

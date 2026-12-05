@@ -8,7 +8,10 @@
 #include <string>
 
 #include "logistics/exceptions.hpp"
-#include "logistics/geo.hpp"
+#include "logistics/geo_point.hpp"
+#include "logistics/address.hpp"
+#include "logistics/route_segment.hpp"
+#include "logistics/route.hpp"
 
 namespace logistics {
 namespace {

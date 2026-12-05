@@ -3,10 +3,8 @@
 #include <iosfwd>
 #include <string>
 #include <vector>
-
 #include "logistics/company.hpp"
-#include "logistics/geo.hpp"
-#include "logistics/people.hpp"
+
 
 /**
  * @file console_app.hpp
