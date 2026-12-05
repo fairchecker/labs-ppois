@@ -106,6 +106,8 @@ class ConsoleApp {
     void HandleCondition(const std::vector<std::string>& tokens, std::ostream& out);
     /// Handles `depreciate <exhibitId> <percent>`.
     void HandleDepreciate(const std::vector<std::string>& tokens, std::ostream& out);
+    /// Handles `add-exhibit <type> <id> <title> <epoch> <condition> <value> <weight> <origin> ...`.
+    void HandleAddExhibit(const std::vector<std::string>& tokens, std::ostream& out);
 
     /// Museum aggregate root.
     Museum museum_;

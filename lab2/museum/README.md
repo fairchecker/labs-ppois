@@ -27,6 +27,8 @@ The console starts in interactive mode. Type `help` for the command list:
 ```
 summary                           museum overview
 exhibits                          list collection
+add-exhibit <type> <id> <title> <epoch> <condition> <value> <weight> <origin> [...]
+                                  add a new exhibit
 ticket <visitorId> <price>        sell a discounted ticket
 tour <visitorId>                  book the featured tour
 restore <exhibitId> <hours>       run a restoration task
@@ -38,6 +40,20 @@ condition <exhibitId> <score>     assess exhibit condition
 depreciate <exhibitId> <percent>  reduce appraised value
 exit, quit                        leave the console
 ```
+
+`add-exhibit` fields after `<origin>` depend on the type:
+
+- `artifact <material>`
+- `painting <artist> <technique> <widthCm> <heightCm>`
+- `fossil <species> <era> <ageThousandYears>`
+- `manuscript <pageCount> <language> <publicationYear>`
+- `jewelry <gemstone> <carat> <authenticated>`
+- `sculpture <material> <heightCm> <hasPedestal> <outdoorSuitable>`
+- `textile <fabric> <lengthCm> <widthCm>`
+- `weapon <weaponType> <yearMade> <licenseRequired>`
+
+Boolean fields accept `yes`/`no`, `true`/`false` or `1`/`0`. Text arguments are single
+tokens without spaces.
 
 Example batch run:
 
@@ -62,7 +78,7 @@ cmake --build build-coverage
 cmake --build build-coverage --target coverage
 ```
 
-The current suite has 146 tests and reaches 99% line / 100% function coverage.
+The current suite has 148 tests and reaches 99% line / 100% function coverage.
 
 ## Architecture
 
