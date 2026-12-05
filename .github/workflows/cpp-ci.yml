@@ -32,6 +32,8 @@ jobs:
           path: lab1/polynomial
         - name: museum
           path: lab2/museum
+        - name: logistics
+          path: lab3/logistics
         os: [ ubuntu-latest, macos-latest, windows-latest ]
 
     steps:
@@ -54,13 +56,17 @@ jobs:
       - name: Install toolchain (Windows)
         if: runner.os == 'Windows'
         run: |
-          # На образе windows-latest LLVM уже установлен; путь передаём
-          # явно, чтобы не зависеть от PATH.
-          LLVM_BIN="C:/Program Files/LLVM/bin"
-          test -f "$LLVM_BIN/llvm-cov.exe" || {
-            echo "::error::LLVM не найден в $LLVM_BIN"
-            exit 1
-          }
+          # Clang из состава Visual Studio совместим с её стандартной библиотекой.
+          VSWHERE="C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
+          VS_PATH=$(cygpath -m "$("$VSWHERE" -latest -property installationPath | tr -d '\r')")
+          LLVM_BIN="$VS_PATH/VC/Tools/Llvm/x64/bin"
+          for tool in clang++ llvm-cov llvm-profdata; do
+            test -f "$LLVM_BIN/$tool.exe" || {
+              echo "::error::$tool не найден в $LLVM_BIN"
+              exit 1
+            }
+          done
+          "$LLVM_BIN/clang++.exe" --version
           echo "LLVM_BIN=$LLVM_BIN" >> "$GITHUB_ENV"
           command -v ninja > /dev/null || choco install ninja --no-progress -y
 
@@ -130,6 +136,8 @@ jobs:
             path: lab1/polynomial
           - name: museum
             path: lab2/museum
+          - name: logistics
+            path: lab3/logistics
 
     steps:
       - name: Checkout
@@ -179,6 +187,8 @@ jobs:
           path: lab1/polynomial
         - name: museum
           path: lab2/museum
+        - name: logistics
+          path: lab3/logistics
 
     steps:
       - name: Checkout
@@ -212,6 +222,8 @@ jobs:
           path: lab1/polynomial
         - name: museum
           path: lab2/museum
+        - name: logistics
+          path: lab3/logistics
 
     steps:
       - name: Checkout
