@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.21)
+project(generics VERSION 1.0.0 LANGUAGES CXX)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/../cmake")
+include(Common)
+include(Coverage)
+include(Testing)
+
+add_library(generics_lib INTERFACE)
+target_include_directories(generics_lib INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features(generics_lib INTERFACE cxx_std_17)
+
+if(BUILD_TESTING)
+    enable_testing()
+    ppois_setup_googletest()
+    add_executable(test_generics tests/test_sort.cpp)
+    target_link_libraries(test_generics PRIVATE generics_lib)
+    ppois_set_cxx_standard(test_generics)
+    ppois_enable_warnings(test_generics)
+    ppois_add_googletest(test_generics)
+endif()
