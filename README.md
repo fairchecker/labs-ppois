@@ -8,6 +8,7 @@ Laboratory assignments for the **PPOIS** course at BSUIR.
 - **Polynomial** — Laboratory assignment 1.
 - **Museum** — Laboratory assignment 2.
 - **Logistics** — Laboratory assignment 3.
+- **[Generics](lab4/README.md)** — Laboratory assignment 4, variant 7. Shell sort, LSD radix sort and an undirected graph.
 
 ## Build
 
