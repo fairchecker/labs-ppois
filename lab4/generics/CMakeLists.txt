@@ -25,6 +25,10 @@ if(BUILD_TESTING)
     ppois_enable_warnings(test_generics)
     ppois_add_googletest(test_generics)
 
+    # The course requires strictly more than 90% line coverage.
+    if(CODE_COVERAGE AND (NOT PPOIS_COVERAGE_MIN_LINES OR PPOIS_COVERAGE_MIN_LINES LESS 91))
+        set(PPOIS_COVERAGE_MIN_LINES 91)
+    endif()
     ppois_enable_coverage(test_generics generics_lib
         include/generics/shell_sort.hpp
         include/generics/radix_sort.hpp

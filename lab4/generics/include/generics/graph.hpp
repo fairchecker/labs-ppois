@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <iterator>
 #include <list>
 #include <memory>
@@ -27,7 +28,7 @@ public:
 private:
     using VerticesSet = std::set<T>;
     using EdgeList = std::list<edge_type>;
-    enum class View { Vertices, Edges, Incident, Neighbors };
+    enum class View : std::uint8_t { Vertices, Edges, Incident, Neighbors };
 
     // Keys stay read-only even in a mutable graph: writing through a cursor
     // could break the sorted order or disconnect an edge from its vertex.
